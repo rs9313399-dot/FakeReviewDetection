@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Review Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="hud">MODULE · v1.0 · ACTIVE</div>
+
+    <h1>Fake Review Detection</h1>
+    <div class="divider"></div>
+    <span class="screw tl"></span>
+    <span class="screw tr"></span>
+    <span class="screw bl"></span>
+    <span class="screw br"></span>
+
+
+
+    <textarea id="review" placeholder="Review likh bhai..."></textarea>
+    <div class="hint">Input data will be analyzed automatically</div>
+
+    <div class="status">
+    <span></span> SYSTEM READY
+    </div>
+
+
+    <br>
+    <button onclick="checkReview()">Check Review</button>
+
+    <h2 id="result"></h2>
+    <div class="credit">
+    Made by <span>Ratnesh Singh</span>
+    </div>
+
+</div>
+
+<script>
+function checkReview() {
+    const reviewText = document.getElementById("review").value;
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ review: reviewText })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const result = document.getElementById("result");
+        result.innerText = data.prediction;
+
+        if (data.prediction === "Fake Review") {
+            result.style.color = "red";
+        } else {
+            result.style.color = "green";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
