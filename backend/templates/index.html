@@ -7,6 +7,11 @@
 <body>
 
 <div class="container">
+  
+    <div class="ai-status">
+    Analyzing review<span>.</span><span>.</span><span>.</span>
+    </div>
+
     <div class="hud">MODULE · v1.0 · ACTIVE</div>
 
     <h1>Fake Review Detection</h1>
@@ -16,18 +21,22 @@
     <span class="screw bl"></span>
     <span class="screw br"></span>
 
-
-
     <textarea id="review" placeholder="Review likh bhai..."></textarea>
     <div class="hint">Input data will be analyzed automatically</div>
 
     <div class="status">
-    <span></span> SYSTEM READY
+    <span> SYSTEM READY</span>
     </div>
+    <div class="confidence">
+    <div class="bar" style="width: 82%;"></div>
+    </div>
+    <p class="confidence-text">Confidence: 82%</p>
 
 
     <br>
     <button onclick="checkReview()">Check Review</button>
+    <div id="result" class="real">
+    </div>
 
     <h2 id="result"></h2>
     <div class="credit">
